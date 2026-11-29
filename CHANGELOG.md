@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.4 — 2026-11-29
+
+The package asks for devices-nv ^0.4.1, which holds the bus set-up and the interrupt-level read that the package wrote for itself.
+
+### Changed
+
+- `irq_level_of` reads the line with `dev_bus.wiring_irq_level`.  No signature and no answer changed.
+- `start` keeps the bus set-up it carries: `dev_bus.wiring_i2c_setup` in its place makes a program that calls `start` 128 bytes larger on nrf52-qemu and 32 larger on nrf52840-dk.  The register access is free functions over a bus with no port trait, so `RegPort` does not apply.  The package has no device program of its own.
+
 ## 0.1.3 — 2026-11-23
 
 The package asks for embedded-hal-nv ^0.4.0 (was ^0.2.1) and devices-nv ^0.4.0 (was ^0.3.2), the minor of both trait packages that the other drivers and the board packages ask for, so one version of each serves a program that takes this package beside any of them.  Under the older ranges, a program that named this package and a driver on 0.4 stopped with "no version of 'embedded-hal-nv' satisfies every requirement".
