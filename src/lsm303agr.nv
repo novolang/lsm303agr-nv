@@ -244,7 +244,7 @@ pub fn accel_odr_for_rate(hz: Int) -> Int
 // `r`: the 16-bit count is the 12-bit one shifted left by 4, so it is
 // shifted back with its sign kept.
 fn accel_axis(b: DevBytes, i: Int, r: AccelRange) -> Int
-    let raw = dev_bus.dev_sign_extend((b[i + 1] as Int << 8) | b[i] as Int, 16) >> 4
+    let raw = bits.sign_extend(bytes.read_u16_le(b, i), 16) >> 4
     raw * accel_ug_per_lsb(r) / 1000
 
 // The most recent sample, in one transaction of eleven registers from
@@ -290,7 +290,7 @@ pub fn accel_rate_write<B: I2cBus>(bus: B, w: DeviceWiring, hz: Int) -> Int [hw]
 
 // The signed count of an axis whose low byte is at `i` of `b`.
 fn mag_axis(b: DevBytes, i: Int) -> Int
-    dev_bus.dev_sign_extend((b[i + 1] as Int << 8) | b[i] as Int, 16)
+    bits.sign_extend(bytes.read_u16_le(b, i), 16)
 
 // The most recent sample, in one transaction of the six output
 // registers, X, Y and Z, at 150 nT per step.  `None` when the part did
